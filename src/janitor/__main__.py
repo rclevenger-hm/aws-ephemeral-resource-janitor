@@ -15,10 +15,15 @@ def main():
     parser.add_argument("--resource-id", action="append", help="Narrow scope to these IDs/ARNs")
     parser.add_argument("--run-id", help="Read a saved run and its per-resource decisions")
     args = parser.parse_args()
+    if args.run_id is not None:
+        if not args.run_id.strip():
+            parser.error("--run-id must not be blank")
+        if args.dry_run or args.instance_id is not None or args.resource_id is not None:
+            parser.error("--run-id cannot be combined with workload execution options")
     policy = load_policy()
     aws = AWS(policy)
     store = aws.store()
-    if args.run_id:
+    if args.run_id is not None:
         aws.verify_account()
         report = store.get(f"run#{args.run_id}")
         if report is None:

@@ -99,6 +99,10 @@ aws-janitor --run-id RUN_ID
 aws-janitor --dry-run --resource-id arn:aws:lambda:us-east-1:123456789012:function:demo
 ```
 
+Report lookup (`--run-id`) is read-only and accepts a non-blank run ID. It cannot be
+combined with `--dry-run`, `--instance-id`, or `--resource-id`. Invalid lookup arguments
+exit before initializing AWS clients or starting a cleanup run.
+
 Lambda request examples:
 
 ```json
